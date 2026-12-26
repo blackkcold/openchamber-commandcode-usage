@@ -98,3 +98,7 @@ npm test        # 契约测试（mock 服务端 + 真实 schema 校验）
 - OpenCode 凭据库兜底依赖 `opencode.db` 的表结构；结构变更时该兜底会静默失效
   （宿主传凭据的主路径不受影响）
 - 只覆盖用量展示；不提供切换账号或多账号聚合
+
+## 许可 / License
+
+此开发分支中的原创内容采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE)，属于源码公开许可（非 OSI 认可的开源许可证）。历史发布版本保留发布时的许可。第三方组件继续适用原有许可证；已打包的 OpenChamber SDK 原始许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本许可不授予第三方商标或素材的权利。
