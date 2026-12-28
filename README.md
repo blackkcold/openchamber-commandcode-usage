@@ -1,4 +1,36 @@
-# OpenChamber Command Code Usage
+# OpenChamber Command Code Usage — GOAT quota and credits
+
+[English quick start](#english-quick-start) · [中文安装](#中文安装) · [开发](#开发)
+
+**Command Code quota tracking inside OpenChamber.** A third-party usage-provider extension for OpenCode users who want 5-hour, weekly and monthly subscription quota windows in OpenChamber's native Usage, header rate-limit indicators and Work Status, rather than a separate dashboard. The panel also shows credits converted to an estimated amount for the selected pricing model.
+
+## English quick start
+
+- **Who it is for:** OpenChamber and OpenCode users with an existing Command Code account, for example when checking quota before a long agent coding task.
+- **What it shows:** the 5-hour rolling window and weekly usage/reset information from Command Code; monthly credit balance converted to a percentage and a model-dependent monetary estimate. This is not per-request billing reconciliation or a multi-account aggregator.
+- **Compatibility:** the [extension manifest](package.json) requires OpenChamber 2.6.0 or newer. Install from web or desktop; the host can show the native usage card on mobile. VS Code does not load these extension usage cards.
+
+### Install from the exact repository
+
+OpenChamber → **Settings → Extensions** → paste the following Git repository URL and choose **Add**:
+
+```text
+https://github.com/blackkcold/openchamber-commandcode-usage
+```
+
+Check the owner `blackkcold` and package name `openchamber-commandcode-usage` before installing; similarly named third-party extensions are separate projects. The required panel and service files are included in the repository, so the normal Git installation does not need a local TypeScript build. See [OpenChamber's extension installation and permission guide](https://docs.openchamber.dev/extensions/).
+
+Review the requested permissions before enabling its local service and usage-provider access for `commandcode`. If the account is already configured under Settings → Providers, the host normally supplies the credential. Open **Settings → Usage** and enable the card in Work Status if desired. If the card is absent after upgrading, check whether the host requests renewed permissions.
+
+This extension makes read-only requests to the account's Command Code data API using the configured credential; the `/alpha/*` API is undocumented and may change. It is not an official Command Code or OpenChamber product, does not provide a new standalone MCP endpoint, and does not establish entitlement or guarantee pricing. A local service runs with the host user's access; install only from a trusted source.
+
+## 中文安装
+
+面向使用 OpenCode / OpenChamber 的 Command Code 用户：在长任务开始前查看 GOAT / Pro / Max 等套餐的 5 小时、周、月度额度，而不是把本地 token 统计误当成账户真实配额。
+
+在 OpenChamber 2.6.0+ 的 **设置 → 扩展** 粘贴上面的完整 GitHub 仓库地址，检查作者为 `blackkcold`、授权服务以及 `commandcode` 用量读取，再前往 **设置 → 用量** 查看卡片。金额是基于所选计价模型的本地估算；已有账号和有效凭据仍然必要。没有重新安装的需求时，升级后若卡片消失，先检查权限是否需要重新授权。[官方扩展安装说明](https://docs.openchamber.dev/zh-cn/extensions/)。
+
+### 已有功能
 
 把 [Command Code](https://commandcode.ai)（GOAT / Pro / Max 等套餐）的额度显示在
 OpenChamber 的原生用量面板里：用量页、顶栏、Work Status、手机端都会出现一张
@@ -57,7 +89,9 @@ GOAT 的计数器以 `70 credits` 为月度基数（`65.5 剩余 + 4.49 已用 =
 差别只在金额口径——扩展把百分比交给服务端的 credits，把金额按所选模型换算。
 默认 DeepSeek V4.1 Flash；在扩展面板里可切换，写入扩展数据目录的 `settings.json`。
 
-## 安装
+## 从源码安装（开发者）
+
+正常使用优先选择上面的 Git URL 安装。需要调试源码时，使用本地路径：
 
 ```sh
 npm install
